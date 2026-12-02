@@ -51,12 +51,12 @@ class SecEtfReturnTests(unittest.TestCase):
     def test_published_proxy_history_is_complete_and_filing_linked(self):
         data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
         self.assertEqual(data["provider"], "SEC EDGAR public filings")
-        self.assertEqual(data["retrievedOn"], "2026-11-01")
+        self.assertEqual(date.fromisoformat(data["retrievedOn"]).isoformat(), data["retrievedOn"])
         expected = {
             "AIQ": ("2019-09", "2026-08", 84),
             "ROBO": ("2019-08", "2026-07", 84),
-            "QTUM": ("2020-01", "2026-06", 78),
-            "NLR": ("2019-07", "2026-06", 84),
+            "QTUM": ("2020-01", "2026-09", 81),
+            "NLR": ("2019-07", "2026-09", 87),
             "ICLN": ("2019-07", "2026-07", 85),
         }
         self.assertEqual({item["ticker"] for item in data["series"]}, set(expected))

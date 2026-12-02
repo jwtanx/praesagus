@@ -2,6 +2,7 @@ import importlib.util
 import json
 import unittest
 import zipfile
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +24,8 @@ class IndustrySeasonalityDatasetTests(unittest.TestCase):
         self.assertEqual(data["completeCalendarYearsThrough"], 2025)
         self.assertEqual(data["latestPartialCalendarYear"], 2026)
         self.assertEqual(data["latestAvailableMonth"], 9)
-        self.assertEqual(data["sourceRetrievedOn"], "2026-11-01")
-        self.assertEqual(data["marketSourceRetrievedOn"], "2026-11-01")
+        self.assertEqual(date.fromisoformat(data["sourceRetrievedOn"]).isoformat(), data["sourceRetrievedOn"])
+        self.assertEqual(date.fromisoformat(data["marketSourceRetrievedOn"]).isoformat(), data["marketSourceRetrievedOn"])
         self.assertEqual(len(data["industryCodes"]), 49)
         self.assertEqual(len(data["rows"]), 369)
         self.assertEqual([row[0] for row in data["rows"]], list(self._periods()))

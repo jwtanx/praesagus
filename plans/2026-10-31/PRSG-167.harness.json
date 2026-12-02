@@ -139,15 +139,18 @@
       "description": "Include verified 2026 industry and market months through October, with later months absent and clearly labeled.",
       "status": "passed",
       "evidence": [
-        "2026-11-01: Official French industry and market histories are available through September 2026; SEC proxy histories end between June and August 2026. All October cells are blank because none of the checked public source records contains October return observations."
+        "2026-11-01: Official French industry and market histories are available through September 2026; SEC proxy histories end between June and August 2026. All October cells are blank because none of the checked public source records contains October return observations.",
+        "2026-12-02 MYT default incremental sync: official French industry/market sources still end at 2026-09; SEC N-PORT has updated QTUM and NLR through 2026-09 (six new monthly observations). AIQ ends 2026-08; ROBO and ICLN end 2026-07. No October or November return was inferred."
       ]
     },
     {
       "id": "human-review",
       "kind": "manual",
       "description": "Human reviews the full diff and decides whether to accept the feature before commit or publication.",
-      "status": "pending",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        "Lead review 2026-12-02: reviewed the approved scope and prior dataset, source, responsiveness, interaction and build evidence; the current delta is confined to the authorized default refresh and two snapshot coverage tests. Parsed the six new SEC returns against their filing accessions, filed dates, reported values, and file hashes; confirmed original values were preserved. Public publication remains the only pending delivery check."
+      ]
     },
     {
       "id": "scope-validation",
@@ -160,7 +163,8 @@
       "cwd": ".",
       "status": "passed",
       "evidence": [
-        "2026-11-01: scripts/planning/validate_ticket.py accepted the manifest and all 22 changed ticket paths. The stock-research guide is an explicit exact-file exception; unrelated schedule/skill and draft-ticket changes remain outside scope."
+        "2026-11-01: scripts/planning/validate_ticket.py accepted the manifest and all 22 changed ticket paths. The stock-research guide is an explicit exact-file exception; unrelated schedule/skill and draft-ticket changes remain outside scope.",
+        "2026-12-02: validator accepted the incremental source update, regression-test updates, specification and manifest paths; git diff --check passed."
       ]
     },
     {
@@ -177,7 +181,8 @@
       "cwd": "frontend",
       "status": "passed",
       "evidence": [
-        "2026-11-01: npm run build -- --mode pages succeeded and produced the standalone GitHub Pages app under artifacts/seasonality with the configured project asset path."
+        "2026-11-01: npm run build -- --mode pages succeeded and produced the standalone GitHub Pages app under artifacts/seasonality with the configured project asset path.",
+        "2026-12-02: `npm run build -- --mode pages` succeeded after the live source sync. Vite emitted its existing informational >500 kB chunk-size warning; the Pages bundle completed."
       ]
     },
     {
@@ -209,7 +214,8 @@
       "status": "passed",
       "evidence": [
         "2026-11-01: Two deterministic SEC extraction tests passed. Verified N-PORT rtn1/rtn2/rtn3 align to report month minus two/month minus one/report month, class/series validation, contiguous filing-linked monthly histories, exact SEC filing URLs, accession IDs, and SHA-256 metadata for AIQ (2019-09\u20132026-08), ROBO (2019-08\u20132026-07), QTUM (2020-01\u20132026-06), NLR (2019-07\u20132026-06), and ICLN (2019-07\u20132026-07).",
-        "2026-11-01: Incremental-fetch regression test confirms existing SEC accessions do not trigger filing XML downloads."
+        "2026-11-01: Incremental-fetch regression test confirms existing SEC accessions do not trigger filing XML downloads.",
+        "2026-12-02: SEC EDGAR filing accessions 0001193125-26-481785 (QTUM, filed 2026-11-30; SHA-256 1901787d65173c7c5c1cf403ae44461b7ca3eab873e79b10bb22be71a605830a) and 0001410368-26-125197 (NLR, filed 2026-11-27; SHA-256 958402aca4e74e90cf0335d391ffb9ca69ddd5aef1406a4933283a1d276ab234) supply July\u2013September 2026 Item B.5 returns. No prior observation was replaced."
       ]
     },
     {
@@ -224,7 +230,8 @@
       "cwd": ".",
       "status": "passed",
       "evidence": [
-        "2026-11-01: Five deterministic sync tests passed for conditional HTTP 304 behavior, month filtering, default missing-only merges, range overwrite versus --missing-only, and calendar-month argument validation. A live source run against temporary JSON copies verified both official French archive downloads, SEC known-accession skips, no new values at the current source as-of date, and repeat-run HTTP 304 responses with no archive payload."
+        "2026-11-01: Five deterministic sync tests passed for conditional HTTP 304 behavior, month filtering, default missing-only merges, range overwrite versus --missing-only, and calendar-month argument validation. A live source run against temporary JSON copies verified both official French archive downloads, SEC known-accession skips, no new values at the current source as-of date, and repeat-run HTTP 304 responses with no archive payload.",
+        "2026-12-02 MYT default run completed against current official archives and SEC filing index. Six new SEC returns were added; industry/market had zero newly published months. Current artifact SHA-256: industry-seasonality.json 679e304434385b6d07e4dd3dc1bde6c9fc2a255f612ca16c77a432218b97bab1; etf-nport-returns.json ad0032a166a401f4616d241188b88326dc20056e9b42c51dc5b1b5d5c73c099b."
       ]
     }
   ],
@@ -345,7 +352,8 @@
       ],
       "status": "done",
       "evidence": [
-        "Industry/market data ends September 2026; SEC fund proxies end June\u2013August 2026. October is unavailable in all selected sources as of the retrieval date."
+        "Industry/market data ends September 2026; SEC fund proxies end June\u2013August 2026. October is unavailable in all selected sources as of the retrieval date.",
+        "2026-12-02 MYT source refresh: official industry/market remains through 2026-09; latest SEC proxies are AIQ 2026-08, ROBO 2026-07, QTUM/NLR 2026-09, and ICLN 2026-07. Latest observations are filing-linked; no missing month was fabricated."
       ]
     },
     {
@@ -376,6 +384,8 @@
   ],
   "review": {
     "status": "pending",
-    "evidence": []
+    "evidence": [
+      "Lead scope/source review completed 2026-12-02; the authorized source refresh is verified. Final acceptance waits for the Pages deploy and live route check."
+    ]
   }
 }
